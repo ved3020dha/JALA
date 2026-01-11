@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Our Anniversary</title>
+  <style>
+    body {
+      margin: 0;
+      background: #fff0f3;
+      font-family: Georgia, serif;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      height: 100vh;
+      width: 100vw;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .active { display: flex; }
+
+    /* Envelope */
+    .envelope {
+      width: 220px;
+      height: 140px;
+      background: #ff9eb5;
+      border-radius: 10px;
+      cursor: pointer;
+      animation: float 3s ease-in-out infinite;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7a1f3d;
+    }
+
+    @keyframes float {
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Letter */
+    .letter {
+      background: white;
+      padding: 40px;
+      width: 70%;
+      max-width: 600px;
+      border-radius: 20px;
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 20px;
+      background: #ff7a9c;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Hearts */
+    .heart {
+      position: fixed;
+      top: -20px;
+      font-size: 20px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+
+    /* Sections */
+    .sections {
+      display: flex;
+      gap: 60px;
+    }
+
+    .section {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      overflow: hidden;
+      cursor: pointer;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .section img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Hidden messages */
+    .hidden {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      width: 60%;
+      max-width: 500px;
+      animation: fadeIn 1.5s ease;
+    }
+  </style>
+</head>
+<body>
+
+<!-- OPENING -->
+<div id="opening" class="screen active">
+  <div class="envelope" onclick="openLetter()">Click to open 💌</div>
+</div>
+
+<!-- LETTER -->
+<div id="letterScreen" class="screen">
+  <div class="letter">
+    <p>
+      Love is the quiet way my heart leans toward you without asking permission.
+      It’s the warmth that settles in my chest when I think of your smile.
+      Loving you feels like gravity — gentle and unavoidable.
+    </p>
+    <button onclick="showSections()">Continue</button>
+  </div>
+</div>
+
+<!-- MAIN SECTIONS -->
+<div id="sectionsScreen" class="screen">
+  <div class="sections">
+    <div class="section" onclick="openHidden(1)"><img src="images/section1.png"></div>
+    <div class="section" onclick="openHidden(2)"><img src="images/section2.png"></div>
+    <div class="section" onclick="openHidden(3)"><img src="images/section3.png"></div>
+  </div>
+</div>
+
+<!-- HIDDEN MESSAGE -->
+<div id="hiddenScreen" class="screen">
+  <div class="hidden">
+    <p id="hiddenText">Hidden message here</p>
+    <button onclick="backToSections()">Back</button>
+  </div>
+</div>
+
+<!-- RESTART -->
+<div id="restartScreen" class="screen">
+  <div class="letter">
+    <p>Every memory leads back to you 🤍</p>
+    <button onclick="restart()">Restart</button>
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="the_metro_proposal.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let opened = 0;
+
+function openLetter() {
+  opening.classList.remove('active');
+  letterScreen.classList.add('active');
+  bgMusic.volume = 0.6;
+  bgMusic.play();
+  setInterval(createHeart, 400);
+}
+
+function showSections() {
+  letterScreen.classList.remove('active');
+  sectionsScreen.classList.add('active');
+}
+
+function openHidden(n) {
+  sectionsScreen.classList.remove('active');
+  hiddenScreen.classList.add('active');
+  opened++;
+  hiddenText.innerText = `This is hidden message ${n}`;
+}
+
+function backToSections() {
+  hiddenScreen.classList.remove('active');
+  if (opened >= 3) restartScreen.classList.add('active');
+  else sectionsScreen.classList.add('active');
+}
+
+function restart() {
+  location.reload();
+}
+
+function createHeart() {
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.innerText = '💗';
+  h.style.left = Math.random() * 100 + 'vw';
+  h.style.animationDuration = 3 + Math.random() * 3 + 's';
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}
+</script>
+</body>
+</html>
